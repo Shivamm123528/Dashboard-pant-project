@@ -1,0 +1,13 @@
+fabric_id,family,colour,vendor,inr_per_m,minimum_m,roll_m,free_m
+F01,Cotton chino,Navy,V1,290,300,50,705
+F02,Cotton chino,Khaki,V1,290,300,50,290
+F03,Soft stretch,Black,V2,350,300,50,437
+F04,Soft stretch,Sand,V2,350,300,50,319
+F05,Stretch denim,Indigo,V3,390,300,50,499
+F06,Stretch denim,Black,V3,390,300,50,416
+F07,Formal twill,Charcoal,V1,335,300,50,626
+F08,Formal twill,Navy,V1,335,300,50,494
+F09,Linen blend,Sand,V2,455,300,50,534
+F10,Linen blend,Olive,V2,455,300,50,684
+F11,Utility twill,Olive,V3,320,300,50,482
+F12,Utility twill,Grey,V3,320,300,50,300
