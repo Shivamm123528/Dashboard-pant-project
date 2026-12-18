@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>The Pant Project • Product overview</title>
+  <style>
+    @font-face {
+      font-family: dm;
+      src: url(data:font/ttf;base64,__FONT__);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #090909;
+      color: #fafafa;
+      font:
+        15px dm,
+        Arial,
+        sans-serif;
+      letter-spacing: -0.3px;
+      --y: #ffd124;
+      --g: #54d696;
+      --r: #ff512e;
+      --dim: #aaa9ab;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+      border: none;
+      background: none;
+    }
+    button:hover,
+    select:hover {
+      color: var(--y);
+    }
+    button:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--y);
+    }
+    main,
+    header {
+      max-width: 1420px;
+      width: 92%;
+      margin: auto;
+    }
+    header,
+    .row,
+    nav,
+    .brand,
+    .tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header {
+      height: 84px;
+      border-bottom: 1px solid #272729;
+    }
+    .brand {
+      font-size: 21px;
+      letter-spacing: -1px;
+      font-weight: bold;
+    }
+    .mark {
+      display: flex;
+      gap: 3px;
+      transform: skew(-22deg);
+      margin: 0 5px;
+    }
+    .mark i {
+      background: var(--y);
+      width: 8px;
+      height: 27px;
+    }
+    .mark i:last-child {
+      height: 17px;
+    }
+    nav {
+      gap: 26px;
+    }
+    nav button {
+      color: #aaa;
+      padding: 11px 0;
+      border-bottom: 2px solid transparent;
+    }
+    nav .on {
+      border-color: var(--y);
+      color: white;
+    }
+    .circle,
+    select,
+    .pill {
+      background: linear-gradient(#29292b, #181819);
+      border-radius: 40px;
+      border: 1px solid #39393a;
+      padding: 10px 17px;
+      font-size: 14px;
+      box-shadow: 0 3px 8px #0004;
+    }
+    .circle {
+      height: 39px;
+      width: 39px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      padding: 0;
+    }
+    .primary {
+      background: var(--y);
+      color: #141414;
+      border: none;
+    }
+    .primary:hover {
+      background: #ffe275;
+      color: black;
+    }
+    select {
+      color-scheme: dark;
+      background: #1d1d1e;
+      padding: 9px 13px;
+    }
+    option {
+      background: #222;
+    }
+    h1 {
+      font-size: clamp(30px, 3vw, 43px);
+      font-weight: 400;
+      letter-spacing: -1.9px;
+      margin: 0;
+    }
+    .heading {
+      margin: 32px 0 24px;
+    }
+    .dim,
+    small {
+      color: var(--dim);
+    }
+    small {
+      font-size: 13px;
+    }
+    .demo {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .demo:before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 100%;
+      background: var(--y);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.62fr 1fr;
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+    .card,
+    dialog {
+      background: linear-gradient(125deg, #191819, #121112);
+      border-radius: 29px;
+      padding: 24px 26px;
+      border: 1px solid #302f30;
+      border-top-color: #444;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .hero,
+    .note {
+      background: linear-gradient(115deg, #343434, #292929);
+      border-color: #494949;
+      border-top-color: #646464;
+    }
+    .label {
+      font-size: 18px;
+      letter-spacing: -0.6px;
+    }
+    .big {
+      font-size: clamp(33px, 3.2vw, 49px);
+      letter-spacing: -2px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 3px 0 0;
+    }
+    .tag {
+      font-size: 14px;
+      letter-spacing: 0;
+      background: white;
+      color: #111;
+      border-radius: 30px;
+      padding: 5px 10px;
+    }
+    .period button {
+      font-size: 13px;
+      padding: 6px 1px;
+      color: #ccc;
+      border-bottom: 2px solid transparent;
+    }
+    .period .on {
+      border-color: white;
+      color: white;
+    }
+    .period {
+      gap: 18px;
+      order: initial;
+      width: auto;
+    }
+    .plot {
+      position: relative;
+      margin-top: 12px;
+    }
+    .plot svg {
+      width: 100%;
+      height: 224px;
+      display: block;
+      touch-action: pan-y;
+    }
+    .tip {
+      position: absolute;
+      pointer-events: none;
+      background: #090909;
+      padding: 11px 14px;
+      border: 1px solid #424242;
+      border-radius: 14px;
+      font-size: 15px;
+      box-shadow: 0 6px 15px #0003;
+      top: 5%;
+      line-height: 1.6;
+    }
+    .axis {
+      display: flex;
+      justify-content: space-between;
+      color: #bbb;
+      font-size: 12px;
+      margin: 9px 0 0 46px;
+    }
+    .hatch {
+      background: repeating-linear-gradient(
+        -36deg,
+        #303031 0 2px,
+        #202021 2px 6px
+      );
+    }
+    .bars {
+      display: flex;
+      gap: 10px;
+      margin: 29px 0 0;
+    }
+    .bars {
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .bars button {
+      overflow-wrap: anywhere;
+      flex: 1 0 21%;
+      padding: 0;
+      min-width: 58px;
+      font-size: 14px;
+    }
+    .track {
+      height: 230px;
+      display: flex;
+      align-items: end;
+      border-radius: 16px;
+      margin-bottom: 11px;
+    }
+    .fill {
+      width: 100%;
+      border-radius: 15px;
+      padding: 13px 0 0 11px;
+      text-align: left;
+      font-size: 21px;
+      letter-spacing: -1px;
+      min-height: 40px;
+      transition: 0.35s;
+    }
+    .bars button:hover .fill {
+      filter: brightness(1.12);
+      transform: translateY(-4px);
+    }
+    .duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      min-width: 0;
+    }
+    .duo .card {
+      padding: 20px;
+      position: relative;
+    }
+    .gauge {
+      display: block;
+      width: 100%;
+      margin: 14px auto 0;
+    }
+    .note {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .note p {
+      font-size: clamp(16px, 1.35vw, 21px);
+      letter-spacing: -0.55px;
+      line-height: 1.42;
+      color: #ccc;
+      margin: 20px 0;
+    }
+    .note strong {
+      font-weight: 400;
+      color: white;
+    }
+    .dots button {
+      height: 8px;
+      width: 8px;
+      padding: 0;
+      border-radius: 9px;
+      background: #666;
+      margin-right: 6px;
+    }
+    .dots .active {
+      width: 24px;
+      background: white;
+    }
+    .product {
+      display: grid;
+      grid-template-columns: 1.45fr 0.9fr 0.68fr 0.65fr 25px;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #ffffff14;
+    }
+    .product:last-child {
+      border: 0;
+    }
+    .prod {
+      overflow-wrap: anywhere;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+    .head {
+      color: #999;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .positive {
+      color: var(--g);
+    }
+    .negative {
+      color: #ff7151;
+    }
+    .product small {
+      display: block;
+    }
+    .duo .label {
+      font-size: 16px;
+    }
+    .duo .big {
+      font-size: 37px;
+    }
+    .duo .circle {
+      width: 33px;
+      height: 33px;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    dialog {
+      width: min(94%, 620px);
+      margin: auto;
+      color: white;
+      background: #19191a;
+      max-height: 90dvh;
+      overflow: auto;
+    }
+    dialog::backdrop {
+      background: #000a;
+      backdrop-filter: blur(6px);
+    }
+    h2 {
+      font-weight: 400;
+      letter-spacing: -1px;
+      margin: 0;
+    }
+    dialog .line {
+      padding: 15px 0;
+      border-bottom: 1px solid #333;
+    }
+    dialog p {
+      color: #ccc;
+      line-height: 1.6;
+    }
+    dialog select {
+      max-width: 46%;
+    }
+    input {
+      max-width: 100%;
+      accent-color: #ffd124;
+    }
+    a {
+      color: var(--y);
+    }
+    .spark {
+      width: 64px;
+      max-width: 100%;
+    }
+    @media (max-width: 1120px) {
+      .grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+      .duo {
+        gap: 10px;
+      }
+      .duo .card {
+        padding: 15px;
+      }
+      .card {
+        padding: 20px;
+      }
+      .product {
+        font-size: 13px;
+      }
+      .label {
+        font-size: 16px;
+      }
+      .period {
+        gap: 10px;
+      }
+    }
+    @media (max-width: 950px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .track {
+        height: 180px;
+      }
+      .duo .card {
+        padding: 24px;
+      }
+      .gauge {
+        max-width: 220px;
+      }
+      header {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 18px 0 0;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        justify-content: start;
+      }
+      .heading {
+        margin: 22px 0;
+      }
+      .product {
+        font-size: 15px;
+      }
+    }
+    @media (max-width: 580px) {
+      .brand {
+        font-size: 18px;
+      }
+      .demo {
+        font-size: 11px;
+      }
+      .tools {
+        gap: 7px;
+      }
+      .tools .pill {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+      .heading {
+        align-items: start;
+        flex-direction: column;
+      }
+      .card {
+        padding: 17px;
+        border-radius: 22px;
+      }
+      .period {
+        gap: 9px;
+      }
+      .period button {
+        font-size: 12px;
+      }
+      .plot svg {
+        height: 176px;
+      }
+      .axis {
+        font-size: 10px;
+      }
+      .axis span:nth-child(even):not(:last-child) {
+        display: none;
+      }
+      .bars {
+        gap: 6px;
+      }
+      .fill {
+        font-size: 17px;
+        padding-left: 7px;
+      }
+      .bars button {
+        font-size: 12px;
+      }
+      .product {
+        grid-template-columns: 1.5fr 1fr 0.65fr;
+        font-size: 13px;
+      }
+      .product > *:nth-child(n + 4) {
+        display: none;
+      }
+      .icon {
+        width: 32px;
+        height: 32px;
+      }
+      .prod {
+        gap: 6px;
+      }
+      .duo .card {
+        padding: 14px;
+      }
+      .duo .label {
+        font-size: 14px;
+      }
+      .duo .row {
+        gap: 3px;
+      }
+      .duo .big {
+        font-size: 31px;
+      }
+      .duo .circle {
+        width: 27px;
+        height: 27px;
+      }
+      .note p {
+        font-size: 15px;
+      }
+      .tip {
+        font-size: 12px;
+        padding: 7px;
+      }
+      .heading select {
+        font-size: 13px;
+      }
+      .duo {
+        grid-template-columns: 1fr 1fr;
+      }
+      .duo small {
+        font-size: 12px;
+      }
+      .card .label {
+        line-height: 1.2;
+      }
+      nav {
+        gap: 20px;
+        font-size: 14px;
+      }
+      .tag {
+        font-size: 12px;
+      }
+      .big {
+        gap: 8px;
+      }
+    }
+    .prod {
+      min-width: 0;
+    }
+    .product {
+      overflow-wrap: anywhere;
+    }
+    select {
+      max-width: 210px;
+    }
+    .bars button {
+      align-self: flex-start;
+    }
+    @media (max-width: 600px) {
+      .tools select {
+        max-width: 160px;
+      }
+      .brand {
+        font-size: 16px;
+      }
+      .brand .mark {
+        margin: 0;
+      }
+      .demo {
+        font-size: 10px;
+      }
+      .tools {
+        gap: 5px;
+      }
+      header {
+        gap: 8px;
+      }
+      nav {
+        gap: 12px;
+      }
+      .grid {
+        gap: 12px;
+      }
+      .period {
+        gap: 7px;
+      }
+      .tools .pill {
+        padding: 8px;
+      }
+      .heading .tools {
+        width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <div class="brand">
+      <div class="mark"><i></i><i></i></div>
+      The Pant Project
+    </div>
+    <nav>
+      <button class="on" onclick="window.scrollTo(0, 0)">Overview</button
+      ><button onclick="compare()">Compare</button
+      ><button onclick="forecast()">Forecast</button
+      ><button onclick="stock()">Inventory</button>
+    </nav>
+    <div class="tools">
+      <small class="demo" id="source">Demo data</small
+      ><button class="pill primary" onclick="upload()">
+        ↑ &nbsp; Upload CSV
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="row heading">
+      <h1>Product overview</h1>
+      <div class="tools">
+        <select id="filter" aria-label="Product" onchange="draw()"></select
+        ><span class="dim" id="date"></span>
+      </div>
+    </div>
+    <div class="grid">
+      <section class="card hero">
+        <div class="row">
+          <div class="label">Sales revenue</div>
+          <nav class="period" id="ranges"></nav>
+        </div>
+        <div class="big" id="total"></div>
+        <small id="vs"></small>
+        <div class="plot" id="plot"></div>
+      </section>
+      <section class="card">
+        <div class="row">
+          <div class="label" id="barTitle">Sell-through</div>
+          <select id="metric" aria-label="Chart metric" onchange="bars()">
+            <option>Sell-through</option>
+            <option>Revenue share</option>
+            <option>Stock share</option>
+          </select>
+        </div>
+        <div class="bars" id="barsBox"></div>
+      </section>
+      <section class="card">
+        <div class="row">
+          <div class="label">Product performance</div>
+          <button class="pill" onclick="compare()">Compare &nbsp; ⇄</button>
+        </div>
+        <div id="products"></div>
+      </section>
+      <div class="duo">
+        <section class="card">
+          <div class="row">
+            <span class="label">Stock cover</span
+            ><button
+              class="circle"
+              aria-label="Stock details"
+              onclick="stock()"
+            >
+              ↗
+            </button>
+          </div>
+          <div id="gauge"></div>
+        </section>
+        <section class="card note">
+          <div class="row">
+            <span class="label">✦ &nbsp; Insights</span
+            ><button class="circle" aria-label="Insight details" id="more">
+              ↗
+            </button>
+          </div>
+          <p id="note"></p>
+          <div id="dots" class="dots"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="modal">
+    <div class="row">
+      <h2 id="title"></h2>
+      <button class="circle" onclick="modal.close()" aria-label="Close">
+        ×
+      </button>
+    </div>
+    <div id="body"></div>
+  </dialog>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      sum = (a) => a.reduce((s, x) => s + x, 0),
+      fmt = (x) => Math.round(x).toLocaleString("en-IN"),
+      money = (x) => "₹" + fmt(x),
+      pct = (x) => Math.round(x * 100) + "%",
+      colors = ["#ff5027", "#ffd124", "#fafafa", "#61d7a3"],
+      months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "),
+      esc = (x) =>
+        x
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+    const sample = new TextDecoder().decode(
+      Uint8Array.from(atob("__SAMPLE__"), (c) => c.charCodeAt(0)),
+    );
+    let demo,
+      data,
+      n = 365,
+      metrics,
+      active,
+      day,
+      span;
+    function init() {
+      $("filter").innerHTML =
+        '<option value="-1">All products</option>' +
+        data
+          .map(
+            (r, i) => '<option value="' + i + '">' + esc(r.name) + "</option>",
+          )
+          .join("");
+      $("source").textContent = data === demo ? "Demo data" : "CSV data";
+      draw();
+    }
+    const stamp = (i) =>
+      new Date(+day - i * 86400000).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+    function draw() {
+      n = Math.min(n, span);
+      metrics = data.map((r, i) => {
+        let units = sum(r.units.slice(-n)),
+          prev = sum(r.units.slice(-2 * n, -n));
+        return {
+          ...r,
+          i,
+          name: esc(r.name),
+          sold: units,
+          rev: units * r.price,
+          rate: units / (units + r.stock || 1),
+          prev: prev * r.price,
+          cover: units ? (r.stock * n) / units : Infinity,
+        };
+      });
+      active = metrics.filter(
+        (r) => +$("filter").value < 0 || r.i == +$("filter").value,
+      );
+      $("date").textContent = stamp(0);
+      $("ranges").innerHTML = [7, 30, 90, 180, 365]
+        .map(
+          (v, i) =>
+            '<button title="Up to ' +
+            v +
+            ' days" class="' +
+            (n == v ? "on" : "") +
+            '" onclick="n=' +
+            v +
+            ';draw()">' +
+            ["1W", "1M", "3M", "6M", "1Y"][i] +
+            "</button>",
+        )
+        .join("");
+      let revenue = sum(active.map((r) => r.rev)),
+        prev = sum(active.map((r) => r.prev)),
+        change = prev && span >= 2 * n ? 100 * (revenue / prev - 1) : null;
+      $("total").innerHTML =
+        money(revenue) +
+        (change !== null
+          ? "<span class=tag>" +
+            (change >= 0 ? "↗ " : "↘ ") +
+            Math.abs(change).toFixed(1) +
+            "%</span>"
+          : "");
+      $("vs").textContent =
+        "Last " +
+        n +
+        " days" +
+        (change !== null ? " vs previous " + n + " days" : "");
+      chart();
+      bars();
+      list();
+      cover();
+      insight(0);
+    }
+    function chart() {
+      let v = Array.from({ length: n }, (_, j) =>
+          sum(active.map((r) => r.units.at(j - n) * r.price)),
+        ),
+        w = $("plot").clientWidth,
+        h = innerWidth < 580 ? 176 : 224,
+        b = h - 2,
+        peak = Math.max(1, Math.ceil(Math.max(...v) / 1000) * 1000),
+        x = (i) => 46 + ((w - 51) * i) / Math.max(1, n - 1),
+        y = (i) => b - ((b - 14) * v[i]) / peak,
+        pts = v.map((_, i) => x(i) + "," + y(i)).join(" "),
+        a = x(Math.floor(n * 0.36)),
+        z = x(Math.floor(n * 0.78)),
+        ticks = Math.min(n, w < 500 ? 5 : 9);
+      let svg =
+        '<svg id="trend" role="img" aria-label="Daily revenue in rupees"><defs><pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#ffffff30"/></pattern><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffd124" stop-opacity=".26"/><stop offset="1" stop-color="#ffd124" stop-opacity="0"/></linearGradient><clipPath id="mid"><rect x="' +
+        a +
+        '" width="' +
+        (z - a) +
+        '" height="100%"/></clipPath></defs>';
+      let labels = "";
+      for (let j = 0; j < ticks; j++) {
+        let i = Math.round(((n - 1) * j) / Math.max(1, ticks - 1));
+        svg += '<path d="M' + x(i) + " 10V" + b + '" stroke="#ffffff17"/>';
+        labels += "<span>" + stamp(n - 1 - i).slice(0, -5) + "</span>";
+      }
+      for (let j = 0; j <= 3; j++) {
+        let yy = b - ((b - 14) * j) / 3;
+        svg +=
+          '<text x="0" y="' +
+          (yy + (j ? 4 : -2)) +
+          '" fill="#bbb" font-size="11">' +
+          (j ? "₹" + +((peak * j) / 3000).toFixed(1) + "k" : "₹0") +
+          "</text>";
+      }
+      let area =
+          '<polygon points="46,' +
+          b +
+          " " +
+          pts +
+          " " +
+          x(n - 1) +
+          "," +
+          b +
+          '" ',
+        line =
+          '<polyline points="' + pts + '" fill="none" stroke-linejoin="round" ';
+      svg +=
+        area +
+        'fill="url(#stripe)"/>' +
+        line +
+        'stroke="#ddd" stroke-width="1.4"/><g clip-path="url(#mid)"><rect width="100%" height="100%" fill="#303030"/>' +
+        area +
+        'fill="url(#gold)"/>' +
+        line +
+        'stroke="#ffd124" stroke-width="1.8"/></g><path d="M46 ' +
+        b +
+        "H" +
+        w +
+        '" stroke="#aaa"/><path id="guide" stroke="#ffffff66" stroke-dasharray="3 4"/><circle id="point" r="5" fill="white" stroke="#ffffff40" stroke-width="7"/></svg>';
+      $("plot").innerHTML =
+        svg +
+        '<div id="tip" class="tip"></div><div class="axis">' +
+        labels +
+        "</div>";
+      function show(i) {
+        let X = x(i),
+          Y = y(i);
+        $("point").setAttribute("cx", X);
+        $("point").setAttribute("cy", Y);
+        $("guide").setAttribute("d", "M" + X + " 0V" + b);
+        $("tip").innerHTML =
+          "<small>" + stamp(n - 1 - i) + "</small><br>" + money(v[i]);
+        $("tip").style.left =
+          (X > w * 0.64 ? X - $("tip").offsetWidth - 13 : X + 13) + "px";
+      }
+      $("trend").onpointermove = (e) =>
+        show(
+          Math.max(
+            0,
+            Math.min(
+              n - 1,
+              Math.round(((e.offsetX - 46) / (w - 51)) * (n - 1)),
+            ),
+          ),
+        );
+      show(Math.round((n - 1) * 0.68));
+    }
+    window.onresize = () => chart();
+    function bars() {
+      let m = $("metric").selectedIndex,
+        key = m == 1 ? "rev" : "stock",
+        all = sum(metrics.map((r) => r[key]));
+      $("barTitle").textContent = "All products";
+      $("barsBox").innerHTML = metrics
+        .map((r, i) => {
+          let p = m ? r[key] / (all || 1) : r.rate;
+          return (
+            '<button onclick="detail(' +
+            i +
+            ')"><div class="track hatch"><div class="fill" style="background:' +
+            colors[i % 4] +
+            ";color:" +
+            (i % 4 ? "#111" : "white") +
+            ";height:" +
+            pct(p) +
+            '">' +
+            pct(p) +
+            "</div></div>" +
+            r.name +
+            "</button>"
+          );
+        })
+        .join("");
+    }
+    function icon(i) {
+      i = i % 4;
+      return (
+        '<span class="icon" style="background:' +
+        ["#e1e4eb", "#eee1cd", "#d7e7f3", "#e3e5d3"][i] +
+        '"><svg width="26" height="28" viewBox="0 0 30 34"><path d="M6 2H24L27 32H17L15 12L13 32H3Z" fill="' +
+        ["#27354b", "#be915a", "#406693", "#656e4e"][i] +
+        '"/><path d="M6 5H24M15 5V11M10 5L5 11M20 5L25 11M4 29H13M17 29H26" fill="none" stroke="#ffffff80"/></svg></span>'
+      );
+    }
+    function list() {
+      $("products").innerHTML =
+        '<div class="product head"><span>Product</span><span>Revenue</span><span>Sold</span><span>Trend</span><span></span></div>' +
+        active
+          .map((r) => {
+            let a = Array.from({ length: Math.min(14, n) }, (_, i) =>
+              sum(
+                r.units
+                  .slice(-n)
+                  .slice(
+                    Math.floor((i * n) / Math.min(n, 14)),
+                    Math.floor(((i + 1) * n) / Math.min(n, 14)),
+                  ),
+              ),
+            );
+            return (
+              '<button class=product onclick="detail(' +
+              r.i +
+              ')"><span class=prod>' +
+              icon(r.i) +
+              r.name +
+              "</span><span>" +
+              money(r.rev) +
+              "</span><span>" +
+              fmt(r.sold) +
+              '</span><svg class=spark viewBox="0 0 70 28"><polyline fill="none" stroke="' +
+              (span < 2 * n
+                ? "#aaa"
+                : r.rev >= r.prev
+                  ? "#54d696"
+                  : "#ff613f") +
+              '" stroke-width="1.8" points="' +
+              a
+                .map(
+                  (v, i) =>
+                    (i * 69) / Math.max(1, a.length - 1) +
+                    "," +
+                    (26 -
+                      (23 * (v - Math.min(...a))) /
+                        (Math.max(...a) - Math.min(...a) || 1)),
+                )
+                .join(" ") +
+              '"/></svg><span>↗</span></button>'
+            );
+          })
+          .join("");
+    }
+    function cover() {
+      let units = sum(active.map((r) => r.sold)),
+        d = units ? (sum(active.map((r) => r.stock)) * n) / units : Infinity,
+        q = isFinite(d) ? Math.min(1, d / 365) : 0,
+        c = d < 30 ? "#ff673e" : "#54d696";
+      $("gauge").innerHTML =
+        "<div class=big>" +
+        (isFinite(d) ? fmt(d) : "—") +
+        ' <small>days</small></div><svg class=gauge viewBox="0 0 220 123"><defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#555"/></pattern></defs><g fill="none" stroke-width="23" stroke-linecap="round"><path d="M14 109A96 96 0 0 1 206 109" stroke="url(#h)"/><path d="M14 109A96 96 0 0 1 206 109" pathLength="100" stroke="' +
+        c +
+        '" stroke-dasharray="' +
+        q * 100 +
+        ' 101"/></g><circle cx="' +
+        (110 - 96 * Math.cos(q * Math.PI)) +
+        '" cy="' +
+        (109 - 96 * Math.sin(q * Math.PI)) +
+        '" r="7" fill="white"/><text x="110" y="104" text-anchor="middle" fill="#bbb" font-size="15">30-day target</text></svg><center><small>' +
+        fmt(sum(active.map((r) => r.stock))) +
+        " pairs in stock</small></center>";
+    }
+    function insight(i) {
+      let top = [...active].sort((a, b) => b.rev - a.rev)[0],
+        risk = [...active].sort((a, b) => a.cover - b.cover)[0],
+        t = [
+          isFinite(risk.cover)
+            ? "<strong>" +
+              risk.name +
+              "</strong> " +
+              (active.length > 1 ? "has the shortest stock cover. " : "") +
+              "At this pace, stock will last <strong>" +
+              fmt(risk.cover) +
+              " days.</strong>"
+            : "No sales recorded for this period.",
+          "<strong>" +
+            top.name +
+            "</strong> generated <strong>" +
+            money(top.rev) +
+            "</strong> from " +
+            fmt(top.sold) +
+            " pairs sold.",
+          "At the current pace, expect <strong>" +
+            fmt((sum(active.map((r) => r.sold)) * 30) / n) +
+            " pairs</strong> to sell in the next 30 days.",
+        ];
+      $("note").innerHTML = t[i];
+      $("dots").innerHTML = t
+        .map(
+          (_, j) =>
+            '<button aria-label="Insight ' +
+            (j + 1) +
+            '" class="' +
+            (i == j ? "active" : "") +
+            '" onclick="insight(' +
+            j +
+            ')"></button>',
+        )
+        .join("");
+      $("more").onclick = () =>
+        i == 2 ? forecast() : detail(i ? top.i : risk.i);
+    }
+    function openBox(t, html) {
+      $("title").innerHTML = t;
+      $("body").innerHTML = html;
+      if (!$("modal").open) $("modal").showModal();
+    }
+    let fields = [
+        "Unit price",
+        "Pairs sold",
+        "Revenue",
+        "In stock",
+        "Sell-through",
+        "Days of stock",
+      ],
+      values = (r) => [
+        money(r.price),
+        fmt(r.sold),
+        money(r.rev),
+        fmt(r.stock),
+        pct(r.rate),
+        isFinite(r.cover) ? fmt(r.cover) : "—",
+      ];
+    function detail(i) {
+      let r = metrics[i];
+      openBox(
+        r.name,
+        "<p>Last " +
+          n +
+          " days</p>" +
+          fields
+            .map(
+              (f, j) =>
+                '<div class="row line">' +
+                f +
+                "<span>" +
+                values(r)[j] +
+                "</span></div>",
+            )
+            .join("") +
+          '<br><button class="pill primary" onclick="compare(' +
+          i +
+          ')">Compare products</button>',
+      );
+    }
+    function compare(i = active[0].i, j = (i + 1) % metrics.length) {
+      if (metrics.length === 1)
+        return openBox(
+          "Compare products",
+          "<p>Upload a second product to compare it with the first.</p>",
+        );
+      let sel = (v, k) =>
+        '<select aria-label="Product ' +
+        k +
+        '" onchange="compare(' +
+        (k == 1 ? "Number(this.value)," + j : i + ",Number(this.value)") +
+        ')">' +
+        metrics
+          .map(
+            (r) =>
+              '<option value="' +
+              r.i +
+              '" ' +
+              (r.i == v ? "selected" : "") +
+              ">" +
+              r.name +
+              "</option>",
+          )
+          .join("") +
+        "</select>";
+      openBox(
+        "Compare products",
+        "<p>Last " +
+          n +
+          " days</p><div class=row>" +
+          sel(i, 1) +
+          sel(j, 2) +
+          "</div>" +
+          fields
+            .map(
+              (f, k) =>
+                '<div class="row line"><span>' +
+                values(metrics[i])[k] +
+                "</span><small>" +
+                f +
+                "</small><span>" +
+                values(metrics[j])[k] +
+                "</span></div>",
+            )
+            .join(""),
+      );
+    }
+    function stock() {
+      openBox(
+        "Inventory",
+        "<p>Days of stock equals available pairs divided by average daily sales over the last " +
+          n +
+          " days. The gauge spans 0–365 days.</p>" +
+          metrics
+            .map(
+              (r) =>
+                '<button class="row line" style="width:100%" onclick="detail(' +
+                r.i +
+                ')">' +
+                r.name +
+                "<span>" +
+                fmt(r.stock) +
+                ' pairs</span><span class="' +
+                (r.cover < 30 ? "negative" : "positive") +
+                '">' +
+                values(r)[5] +
+                " days</span></button>",
+            )
+            .join(""),
+      );
+    }
+    function forecast() {
+      openBox(
+        "Six-month forecast",
+        "<p>" +
+          active.map((r) => r.name).join(", ") +
+          " · Based on daily sales over the last " +
+          n +
+          ' days. This simple projection assumes constant demand, adjusted by your selected growth rate.</p><label>Demand change &nbsp; <output id=out></output><br><input style="width:100%" type=range min=-30 max=50 value=0 oninput="project(+this.value)"></label><div id=projections></div>',
+      );
+      project(0);
+    }
+    function project(g) {
+      $("out").textContent = g + "%";
+      let start = new Date(+day + 86400000);
+      $("projections").innerHTML = Array.from({ length: 6 }, (_, i) => {
+        let d = new Date(start);
+        d.setUTCMonth(d.getUTCMonth() + i, 1);
+        let days =
+          new Date(
+            Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0),
+          ).getUTCDate() - (i ? 0 : start.getUTCDate() - 1);
+        return (
+          '<div class="row line">' +
+          months[d.getUTCMonth()] +
+          " " +
+          d.getUTCFullYear() +
+          "<span>" +
+          fmt(((sum(active.map((r) => r.sold)) * days) / n) * (1 + g / 100)) +
+          " pairs</span></div>"
+        );
+      }).join("");
+    }
+    function upload() {
+      let csv = sample;
+      openBox(
+        "Upload sales data",
+        '<p>This sample supports 1–50 products. Use one row per product per day, a fixed price in ₹ and daily units sold. Only the latest stock count is used. Missing days count as zero sales. Include 730 days for a full year comparison.</p><a download="synthetic_sales.csv" href="data:text/csv;charset=utf-8,' +
+          encodeURIComponent(csv) +
+          '">Download sample CSV</a><p>Use YYYY-MM-DD dates and plain numbers. Your data stays in this browser tab.</p><input type=file accept=".csv" onchange="readCSV(this.files[0])"><p id=error class=negative></p><button class=pill onclick="loadCSV(sample,true);modal.close()">Restore demo</button>',
+      );
+    }
+    async function readCSV(file) {
+      if (!file) return;
+      try {
+        if (file.size > 10000000)
+          throw Error("Choose a CSV smaller than 10 MB.");
+        loadCSV(await file.text(), false);
+        $("modal").close();
+      } catch (e) {
+        $("error").textContent = e.message;
+      }
+    }
+    function loadCSV(text, isDemo) {
+      let lines = text.trim().split(/\r?\n/),
+        map = new Map(),
+        last = -Infinity,
+        first = Infinity;
+      if (
+        lines.shift().toLowerCase().replaceAll(" ", "") !=
+        "date,product,price,units,stock"
+      )
+        throw Error("Use the sample CSV column headings.");
+      for (let l of lines) {
+        if (!l.trim()) continue;
+        let [d, name, p, u, s, ...rest] = l
+            .split(",")
+            .map((x) => x.trim().replace(/^"|"$/g, "")),
+          t = Date.parse(d + "T00:00:00Z");
+        if (
+          !Number.isFinite(t) ||
+          new Date(t).toISOString().slice(0, 10) != d ||
+          !name ||
+          name.length > 40 ||
+          !p ||
+          !u ||
+          !s ||
+          rest.length ||
+          ![+p, +u, +s].every(
+            (x) => Number.isFinite(x) && x >= 0 && x <= 1e8,
+          ) ||
+          !Number.isInteger(+u) ||
+          !Number.isInteger(+s)
+        )
+          throw Error(
+            "Check dates, prices and counts. Use names up to 40 characters without commas.",
+          );
+        if (!map.has(name))
+          map.set(name, {
+            name,
+            price: +p,
+            days: new Map(),
+            latest: -Infinity,
+          });
+        let r = map.get(name);
+        if (r.days.has(t) || r.price != +p)
+          throw Error("Use unique product dates and one price per product.");
+        r.days.set(t, +u);
+        if (t > r.latest) {
+          r.stock = +s;
+          r.latest = t;
+        }
+        last = Math.max(last, t);
+        first = Math.min(first, t);
+      }
+      if (map.size < 1 || map.size > 50) throw Error("Choose 1–50 products.");
+      data = [...map.values()].map((r) => ({
+        ...r,
+        units: Array.from(
+          { length: 730 },
+          (_, i) => r.days.get(last - (729 - i) * 86400000) || 0,
+        ),
+      }));
+      day = new Date(last);
+      span = Math.min(730, 1 + (last - first) / 86400000);
+      n = Math.min(365, span);
+      if (isDemo) demo = data;
+      init();
+    }
+    loadCSV(sample, true);
+  </script>
+</html>
