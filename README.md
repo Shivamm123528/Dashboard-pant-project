@@ -1,63 +1,73 @@
-# The Pant Project — Product dashboard
+# The Pant Project | Streamlit dashboard
 
-The dashboard opens with fictional daily sales for Formals, Chinos, Denim and Cargos. The data covers 1 January 2025 through 31 December 2026. All 2,920 rows are synthetic and do not represent company results.
+Open the app to explore the included simulated data. The default view uses the monthly planning files. No manual upload is necessary.
 
-## Try it
+## Update a GitHub deployment
 
-1. Change **1Y** to **1M** or select a product. Hover over the chart for daily revenue.
-2. Open **Compare** to see two products side by side. The bar chart always shows the whole catalogue. Scroll sideways for more products.
-3. Open **Forecast** and move the demand slider to explore a six-month projection.
-4. Choose **Upload CSV → Download sample CSV**. Edit a few recent sales in the file, save as CSV and select it in the upload window.
-5. Choose **Upload CSV → Restore demo** to start again. A refresh also resets the session.
+1. Extract the ZIP locally. Open the GitHub repository connected to Streamlit. Upload the extracted contents to the same branch and directory as the old app.py. Preserve assets/ and data/. Replace existing files with the new versions. Upload the files inside the archive, not the ZIP.
+2. Check that assets/monthly.js and all seven CSVs under data/ are present, along with app.py, requirements.txt, assets/index.html, assets/DMSans_400Regular.ttf and assets/OFL.txt. The hidden .streamlit folder provides optional theme settings.
+3. Commit the changes. For an existing Streamlit deployment, keep the same branch and app.py path. Refresh once the app rebuilds. If the old version persists, reboot the app in the Streamlit management panel.
+4. For a new deployment, visit [Streamlit Community Cloud](https://share.streamlit.io/), choose Create app, select the GitHub repository and branch and set the main file to app.py. Use Python 3.12. Deploy.
 
-## Publish with GitHub and Streamlit Community Cloud
+Only publish sample files you intend visitors to download. The browser receives the bundled demo. Visitor uploads stay in their browser tab and disappear on refresh.
 
-1. Extract the ZIP. Create a GitHub repository, then use **Add file → Upload files** to upload the extracted contents. Keep the folder structure. Check that **app.py**, **requirements.txt**, **assets/** and **data/** appear at the repository root. Include the hidden .streamlit folder for the optional theme. Keep your own sales files out of the repository.
-2. Go to [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub. Choose **Create app** and select the GitHub deployment option.
-3. Choose the repository, its branch (usually main), and **app.py** as the main file path. Select Python 3.12 in Advanced settings. Click **Deploy**. No API keys or database are needed.
+## Run locally
 
-[Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
-
-## Run on your computer
-
-Use Python 3.12. From the extracted directory, run the following commands in a fresh virtual environment.
+From this folder in a Python 3.12 virtual environment, run
 
 ```sh
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Open the local address shown in the terminal. Use the Python launcher to run the dashboard because it embeds the CSV and font into the HTML.
+Use a current Chrome, Edge, Firefox or Safari with gzip DecompressionStream support. Python embeds the font, dashboard code and compressed sample files in the Streamlit page. No external data service or API key is needed.
 
-## CSV format
+## Explore the dashboard
 
-Use UTF-8 CSV up to 10 MB with these five columns in order. Export Excel workbooks as CSV first.
+- **Data sources** lists the files, records, sales dates and product coverage. Select **Upload data** to use your own CSVs or restore the sample.
+- **Sales & demand planning** shows pairs sold, value before returns, returns, unfilled requests, available pairs and the top product by units. The period selector applies to sales history.
+- **Six-month sales forecast** compares expected sales against the same months last year. Select a family or a month to see its projected demand and production. The company plan assumes the incoming quantities shown in the arrival file. Select **By product** to compare families.
+- **Forecast** opens the full monthly plan and fabric orders. Adjust demand or supplier delivery shortfalls and download the resulting SKU plan. Scenarios do not change the baseline dashboard.
+- **Products** ranks families by pairs sold. Select a product to see prices, historical performance and its six-month plan. Compare two products, inspect inventory, or break sales down by city, channel, colour, fit, waist, style, SKU or month.
+- Historical filters affect the sales totals and product analysis. The forecast uses its own family selector across all locations, sizes and fits. The monthly buying scenario covers the whole company because incoming pairs and fabric are shared.
+- Reference data under Data sources keeps the earlier fabric history and H&M counts separate from the sales and planning model.
 
-```csv
-date,product,price,units,stock
-2026-12-30,Chinos,1890,12,90
-2026-12-30,Denim,2590,8,64
-2026-12-31,Chinos,1890,10,80
-2026-12-31,Denim,2590,6,58
-```
+## Monthly CSVs
 
-| Column | Meaning |
-| --- | --- |
-| date | ISO date YYYY-MM-DD. Use one row per product per day. |
-| product | A consistent name up to 40 characters. Use 1–50 products. Avoid embedded commas and line breaks. |
-| price | Selling price per pair in rupees. Use one fixed price per product, without currency symbols or thousands separators. |
-| units | Pairs sold that day, a nonnegative whole number. |
-| stock | Pairs remaining at the end of the day, a nonnegative whole number. The most recent record per product supplies the current stock. |
+Use UTF-8 CSV with a header, plain numbers and no embedded commas or line breaks. Keep each file under 25 MB. Use YYYY-MM for month and YYYY-MM-DD for date.
 
-Use the same final date for each product. Include zero-sales days to distinguish an inactive period from the end of a dataset. Missing days within the file's date range count as zero sales. Include at least two products for comparison.
+| File | Use |
+|---|---|
+| Sales.csv | Monthly sales by city, channel and SKU. Opening plus received minus sold must equal closing. Record each combination once per month and include each SKU every month. Record returns separately. |
+| Products.csv | Unique SKU linked to a fabric, with family, style, colour, fit, waist, unit price in INR, net metres and cutting loss as a fraction. |
+| Fabrics.csv | Unique fabric code with matching family and colour, vendor, available metres, price per metre, order minimum and roll length. |
+| Assumed_arrivals.csv | Six consecutive future months, one column per SKU. Include sales for the same six months a year earlier and at least three recent months. A single gap month is allowed. |
+| first_12_months.csv | Optional daily reference by fabric with sold, returns and sales-equivalent metres. |
+| hm_2019_monthly.csv | Optional monthly reference for line and article counts and channel split. |
 
-## Calculations and limits
+For accurate closing stock, include zero-activity rows and carry forward stock at each location. Keep the product codes consistent across files. The sample covers December 2025 to November 2026, 12 cities, 3 channels, 36 styles and 252 SKUs.
 
-- Revenue equals price times units sold. The selected range ends on the latest date in the file and is limited to available history. The controls use 7, 30, 90, 180 and 365 days. Growth compares the previous equal-length window when available with positive revenue. The yellow segment is a visual highlight of the middle of the timeline.
-- Sell-through equals units sold divided by units sold plus latest stock. When both are zero, the chart displays 0%.
-- Stock cover equals latest stock divided by average daily sales. The gauge caps at 365 days and uses an illustrative 30-day target. A dash means there were no sales.
-- Forecast pairs equal average daily sales times the number of future days in each month times the slider multiplier. The first month starts the day after the data ends. This simple scenario assumes constant demand and ignores seasonality, lead times and supply constraints.
-- The Streamlit entry point embeds the custom HTML, CSS and JavaScript in assets/index.html. Uploads are parsed inside the browser and are discarded on refresh. The bundled data/synthetic_sales.csv is shared with every visitor.
-- DM Sans is bundled under the SIL Open Font License in assets/OFL.txt.
+## How to check the numbers
 
-Run the included checks with `python -m unittest discover -s tests`.
+Gross sales value is sold pairs times the listed price before returns. Fill is sold divided by requested. Sell-through uses sold divided by sold plus closing stock. Stock cover divides closing stock by average daily sales during the selected months. Unfilled requests are requested pairs minus pairs sold. Available pairs are the closing balance in the final sales month.
+
+The six-month plan follows the project notebook. For each SKU it averages the three latest monthly daily sales rates, scales to the target month's length and rounds to whole pairs. It averages that result with last year's same-month sales and rounds again. Ties go to the even integer. Demand and receipt scenarios apply after the baseline. November stock carries into January under the assumption that December receipts offset sales.
+
+Production fills each SKU shortage after opening stock and assumed arrivals. Fabric consumption equals new pairs times net metres divided by one minus the cutting loss fraction. Aggregate by fabric code, deduct available cloth, then meet the order minimum in whole rolls. Remaining stock and cloth carry forward. Costs include newly purchased fabric only.
+
+| Demo check | Expected result |
+|---|---:|
+| Sold / requested | 447,372 / 460,750 |
+| Fill rate | 97.10% |
+| January–June 2027 demand | 226,179 pairs |
+| Assumed arrivals | 150,179 pairs |
+| Make | 47,077 pairs |
+| Purchase | 64,650 m |
+| Estimated fabric cost | ₹2,22,47,000 |
+| Purchase with a 20% arrival shortfall | 109,000 m |
+
+## Original daily format
+
+Use data/synthetic_sales.csv for a one-file trial. Columns are date, product, price, units and stock. Use 1–50 products with fixed unit prices, one record per product per day and nonnegative integer counts. Missing days count as zero. The daily mode uses a constant sales-rate projection with a demand slider. It has no fabric or incoming stock inputs.
+
+Run checks with `python -m unittest discover -s tests`. DM Sans is included under the SIL Open Font License in assets/OFL.txt.

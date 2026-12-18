@@ -1,5 +1,7 @@
 """Streamlit launcher for the browser-local product dashboard."""
 from base64 import b64encode
+import gzip
+import json
 from pathlib import Path
 
 import streamlit as st
@@ -17,14 +19,20 @@ def dashboard_html() -> str:
     ):
         encoded = b64encode((ROOT / filename).read_bytes()).decode("ascii")
         page = page.replace(token, encoded)
-    return page
+    monthly = (ROOT / "assets/monthly.js").read_text(encoding="utf-8")
+    files = {f.name: f.read_text(encoding="utf-8-sig")
+             for f in (ROOT / "data").glob("*.csv") if f.name != "synthetic_sales.csv"}
+    bundle = gzip.compress(json.dumps(files).encode(), compresslevel=5, mtime=0)
+    return page.replace("__MONTHLY__", monthly).replace(
+        "__PACK__", b64encode(bundle).decode("ascii")
+    )
 
 
 def main() -> None:
-    st.set_page_config(page_title="The Pant Project | Overview", layout="wide")
+    st.set_page_config(page_title="The Pant Project | Sales and demand planning", layout="wide")
     st.markdown(
         """<style>
-        .stApp {background:#090909}
+        .stApp {background:#0c0c0d}
         [data-testid="stHeader"] {background:transparent; height:0}
         .stMainBlockContainer {max-width:100%;padding:0}
         iframe {height:100dvh; border:0;display:block}
