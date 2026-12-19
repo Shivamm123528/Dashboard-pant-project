@@ -4,8 +4,7 @@ import gzip
 import json
 from pathlib import Path
 
-import streamlit as st
-import streamlit.components.v1 as components
+
 
 ROOT = Path(__file__).resolve().parent
 
@@ -13,6 +12,8 @@ ROOT = Path(__file__).resolve().parent
 def dashboard_html() -> str:
     # The sample and typeface travel with the app. No asset server is needed.
     page = (ROOT / "assets/index.html").read_text(encoding="utf-8")
+    for marker, name in (("__THEME__", "flow.css"), ("__LOGO__", "flowlytics.svg"), ("__SERVICE__", "service.js")):
+        page = page.replace(marker, (ROOT / "assets" / name).read_text(encoding="utf-8"))
     for token, filename in (
         ("__SAMPLE__", "data/synthetic_sales.csv"),
         ("__FONT__", "assets/DMSans_400Regular.ttf"),
@@ -29,10 +30,12 @@ def dashboard_html() -> str:
 
 
 def main() -> None:
-    st.set_page_config(page_title="The Pant Project | Sales and demand planning", layout="wide")
+    import streamlit as st
+    import streamlit.components.v1 as components
+    st.set_page_config(page_title="Flowlytics | Demand and fabric planning", page_icon=str(ROOT / "assets/flowlytics.png"), layout="wide")
     st.markdown(
         """<style>
-        .stApp {background:#0c0c0d}
+        .stApp {background:#0c1020}
         [data-testid="stHeader"] {background:transparent; height:0}
         .stMainBlockContainer {max-width:100%;padding:0}
         iframe {height:100dvh; border:0;display:block}
@@ -44,3 +47,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

@@ -31,7 +31,7 @@ function parsePack(files) {
       lines.length &&
         index.every((v) => v >= 0) &&
         unique(header).length === header.length,
-      "Check columns in " + names[i],
+      "Check columns in " + downloadName(i),
     );
     lines.forEach((line, j) => {
       if (!line.trim()) return;
@@ -39,19 +39,19 @@ function parsePack(files) {
         r = {};
       check(
         a.length === header.length,
-        names[i] + " column count on row " + (j + 2),
+        downloadName(i) + " column count on row " + (j + 2),
       );
       keys.forEach((k, t) => {
         let v = a[index[t]];
         check(
           v && v.length < 100,
-          names[i] + " missing or invalid " + k + " on row " + (j + 2),
+          downloadName(i) + " missing or invalid " + k + " on row " + (j + 2),
         );
         if (nums instanceof Set ? nums.has(k) : nums.includes(k)) {
           v = Number(v);
           check(
             Number.isFinite(v) && v >= 0 && v <= 1e9,
-            names[i] + " invalid " + k + " on row " + (j + 2),
+            downloadName(i) + " invalid " + k + " on row " + (j + 2),
           );
         }
         r[k] = v;
@@ -59,7 +59,7 @@ function parsePack(files) {
       if (r.month)
         check(
           /^20\d\d-(0[1-9]|1[012])$/.test(r.month),
-          "Expected YYYY-MM in " + names[i],
+          "Expected YYYY-MM in " + downloadName(i),
         );
       fn(r);
     });
@@ -127,8 +127,8 @@ function parsePack(files) {
   let dates = unique(sales.map((r) => r.month)).sort(),
     last = dates.at(-1);
   check(
-    dates.length >= 3 && dates.every((m, i) => m === shift(dates[0], i)),
-    "Provide at least three consecutive sales months.",
+    dates.length >= 6 && dates.every((m, i) => m === shift(dates[0], i)),
+    "Provide at least six consecutive sales months.",
   );
   for (let r of sales)
     if (r.month === last) items.get(r.sku).stock += r.closing;
@@ -196,6 +196,7 @@ function setPack(v) {
   }
   $("controls").hidden = false;
   baseline = plan(0, 0);
+  pack.downside = plan(0, 20);
   portfolio = unique([...v.items.values()].map((x) => x.family));
   aggregate();
   setupView();
@@ -317,9 +318,9 @@ function plan(growth, shortfall) {
     for (let f of fabric.values()) f.used = 0;
     for (let [k, p] of items) {
       let rate =
-        sum(dates.slice(-3).map((m) => (p.hist.get(m) || 0) / days(m))) / 3;
+        sum(dates.slice(-6).map((m) => (p.hist.get(m) || 0) / days(m))) / 6;
       let prior = p.hist.get(shift(a.month, -12)) || 0;
-      let base = even((prior + even(rate * days(a.month))) / 2);
+      let base = even((80 * prior + 20 * even(rate * days(a.month))) / 100);
       let need = even((base * (100 + growth)) / 100),
         received = even((a[k] * (100 - shortfall)) / 100);
       let avail = stock.get(k) + received,
@@ -360,7 +361,7 @@ function plan(growth, shortfall) {
     details,
   };
 }
-function buying() {
+function buying(shortfall=0) {
   openBox(
     "Six-month buying plan",
     "<p>All products and locations · " +
@@ -369,13 +370,18 @@ function buying() {
       pack.arrivals.at(-1).month +
       ". Opening stock equals the " +
       pack.last +
-      ' closing balance. Any gap month assumes receipts match sales.</p><div class="row sliders"><label>Demand change <output id=g></output><br><input type=range id=growth min=-30 max=50 value=0 oninput="replan()"></label><label>Arrival shortfall <output id=s></output><br><input type=range id=short min=0 max=100 value=0 oninput="replan()"></label></div><div id=plan></div>',
+      ' closing balance. Gap-month deliveries offset sales. Check supplier dates before buying.</p><div class="scenarios"><button class=pill onclick="preset(0,0)">Base plan</button><button class=pill onclick="preset(0,20)">20% fewer arrivals</button><button class=pill onclick="preset(0,100)">No arrivals</button><button class=pill onclick="preset(20,0)">Optimistic (+20%)</button><button class=pill onclick="preset(-30,0)">Pessimistic (−30%)</button></div><div class="row sliders"><label>Demand change <output id=g></output><br><input type=range id=growth min=-30 max=50 value=0 oninput="replan()"></label><label>Arrival shortfall <output id=s></output><br><input type=range id=short min=0 max=100 value=0 oninput="replan()"></label></div><div id=plan></div>',
   );
-  replan();
+  preset(0,shortfall);
 }
 function replan() {
   let g = +$("growth").value,
     s = +$("short").value;
+  document.querySelectorAll('.scenarios button').forEach((b,i)=>{
+    const [x,y]=[[0,0],[0,20],[0,100],[20,0],[-30,0]][i];
+    b.classList.toggle('active',x===g&&y===s);
+    b.setAttribute('aria-pressed',String(x===g&&y===s));
+  });
   $("g").textContent = g + "%";
   $("s").textContent = s + "%";
   let { rows, fabric, details } = plan(g, s),
@@ -383,24 +389,26 @@ function replan() {
   let view = rows
     .concat([["Total", ...totals]])
     .map(([m, d, a, q, b, c]) => [m, fmt(d), fmt(a), fmt(q), fmt(b), money(c)]);
+  const dm=totals[3]-sum(baseline.rows.map(r=>r[4])), dc=totals[4]-sum(baseline.rows.map(r=>r[5]));
+  const delta=(n,f)=>(n<0?"−":n>0?"+":"")+f(Math.abs(n));
   $("plan").innerHTML =
     "<h3>" +
     fmt(totals[3]) +
     " m of new fabric · " +
     money(totals[4]) +
-    "</h3>" +
+    "</h3><p class=delta>" + (g||s?delta(dm,fmt)+" m and "+delta(dc,money)+" versus the base plan.":"Base plan with all scheduled pairs included.") + "</p>" +
     table(
       [
         "Month",
         "Forecast",
-        "Assumed arrivals",
+        "Planned arrivals",
         "Make",
         "Buy (m)",
         "Fabric cost",
       ],
       view,
     ) +
-    "<p>Quantities are pairs unless marked in metres. The forecast averages last year’s matching month and a projection from the latest three monthly sales rates. Arrival quantities are assumptions.</p><h3>Fabric by colour</h3>" +
+    "<p>Quantities are pairs unless marked in metres. Each SKU gets 80% of last year’s matching month and 20% of the last six months’ average daily rate scaled to the target month. Confirm incoming pairs with the supplier.</p><h3>Fabric by colour</h3>" +
     table(
       ["Code", "Family", "Colour", "Vendor", "Buy (m)", "Cost"],
       fabric.map((f) => [
@@ -412,7 +420,8 @@ function replan() {
         money(f.cost),
       ]),
     ) +
-    '<p>Cloth remaining after cutting carries forward. Orders include cutting loss, minimum quantities and full rolls.</p><button class="primary pill" id=export>Download SKU plan</button>';
+    '<p>Cloth remaining after cutting carries forward. Orders include cutting loss, minimum quantities and full rolls.</p><button class="primary pill" id=export>Download SKU plan</button> <button class=pill id=orderfile>Download fabric order</button>';
+  $("orderfile").onclick=()=>downloadRolls(fabric);
   $("export").onclick = () =>
     download(
       "sku_plan.csv",
@@ -441,6 +450,7 @@ function download(name, text) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
+function downloadName(i) {return i===3?"Planned_arrivals.csv":names[i];}
 function uploads() {
   openBox(
     "Choose your data",
@@ -448,16 +458,16 @@ function uploads() {
       names
         .map(
           (k, i) =>
-            '<button class="file" onclick="download(names[' +
+            '<button class="file" onclick="download(downloadName(' +
             i +
-            "],bundled[names[" +
+            "),bundled[names[" +
             i +
             ']])">↓ ' +
-            k +
+            downloadName(i) +
             "</button>",
         )
         .join("") +
-      '<p><input aria-label="Monthly CSVs" type=file accept=".csv" multiple onchange="readPack(this.files)"></p><div id=msg class=negative></div><hr><h3>Single daily sales file</h3><p>Use the original format with date, product, price, units and stock. This mode uses a simple sales projection.</p><button class=pill onclick="upload()">Daily CSV</button> <button class="pill primary" onclick="setPack(original);modal.close()">Restore demo</button><p>Files are processed in this tab. Refreshing restores the monthly demo.</p>',
+      '<p><input aria-label="Monthly CSVs" type=file accept=".csv" multiple onchange="readPack(this.files)"></p><div id=msg class=negative></div><hr><h3>Single daily sales file</h3><p>Use the original format with date, product, price, units and stock. This mode uses a simple sales projection.</p><button class=pill onclick="upload()">Daily CSV</button> <button class="pill primary" onclick="setPack(original);document.querySelector(&quot;dialog&quot;).close()">Restore demo</button><p>Files are processed in this tab. Refreshing restores the monthly demo.</p>',
   );
 }
 async function readPack(list) {
@@ -465,12 +475,12 @@ async function readPack(list) {
   try {
     let files = {};
     for (let f of list) {
-      let name = names.find((k) => k.toLowerCase() === f.name.toLowerCase());
+      let name = f.name.toLowerCase()==="planned_arrivals.csv" ? names[3] : names.find((k) => k.toLowerCase() === f.name.toLowerCase());
       check(name && !files[name], "Use the exact sample filenames, once each.");
       check(f.size < 25000000, "Keep each file below 25 MB.");
       files[name] = await f.text();
     }
-    for (let k of names.slice(0, 4)) check(files[k], "Missing " + k);
+    for (let k of names.slice(0,4)) check(files[k],"Missing "+downloadName(names.indexOf(k)));
     let next = parsePack(files);
     setPack(next);
     $("modal").close();

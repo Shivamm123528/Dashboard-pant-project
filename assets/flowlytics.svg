@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+<title>Flowlytics</title>
+<rect width="64" height="64" rx="15" fill="#282153"/>
+<path d="M12 26 25 12H54L43 24H26L12 39Z" fill="#61E3CE"/>
+<path d="M12 26 26 24V38L12 52Z" fill="#886BF3"/>
+<path d="M12 41 24 29H45L34 41H25L12 54Z" fill="#CCBFFF"/>
+</svg>

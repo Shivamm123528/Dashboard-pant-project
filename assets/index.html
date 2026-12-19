@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>The Pant Project · Sales & demand planning</title>
+    <title>Flowlytics | Fabric planning</title>
     <style>
       @font-face {
         font-family: DM;
@@ -658,42 +658,32 @@
           font-size: 13px;
         }
       }
+    __THEME__
     </style>
   </head>
   <body>
     <header>
-      <div class="brand">
-        <svg
-          viewBox="0 0 36 40"
-          fill="none"
-          stroke="#ffd349"
-          stroke-width="2.4"
-          stroke-linejoin="round"
-        >
-          <path d="M7 3H29L33 36H22L18 15L14 36H3Z" />
-          <path d="M7 8H29M13 8L6 15M23 8L30 15M18 8V13" /></svg
-        >The Pant Project
-      </div>
+      <div class="brand">__LOGO__Flowlytics</div>
       <nav>
-        <button onclick="scrollTo(0, 0)">Overview</button
+        <button onclick="window.scrollTo({top:0,behavior:&quot;smooth&quot;})">Overview</button
         ><button onclick="$('catalog').scrollIntoView()">Products</button
         ><button onclick="forecast()">Forecast</button
         ><button onclick="sourceInfo()">Data sources</button>
       </nav>
       <div class="actions">
-        <span id="source" class="demo">Demo data</span
+        <span id="source" class="demo">Demo</span
         ><button class="pill primary" onclick="uploads()">↑ Upload data</button>
       </div>
     </header>
     <main>
       <div class="row overviewTitle">
         <div>
-          <h1>Sales &amp; demand planning</h1>
+          <div id="caseName">The Pant Project</div><h1>Demand &amp; fabric planning</h1>
           <button id="loaded" onclick="sourceInfo()">
             Loading your sales records…
           </button>
         </div>
-        <div class="period" id="ranges"></div>
+        <div class="periodrow"><small>Sales history</small><div class="period" id="ranges"></div></div>
       </div>
       <button
         id="applied"
@@ -707,7 +697,7 @@
           }
         "
       ></button>
-      <div id="summary">Preparing sales totals…</div>
+      <section id="targets" aria-label="Service and supply" hidden></section>
       <div class="grid">
         <section class="panel hero">
           <div class="row">
@@ -725,6 +715,7 @@
         </section>
         <section class="panel planPanel" id="buy"></section>
       </div>
+      <div id="summary">Preparing sales totals…</div>
       <section id="catalog">
         <div class="row wrap">
           <h2>Product performance</h2>
@@ -774,11 +765,11 @@
           </section>
         </div>
       </section>
-    </main>
+    <footer class="footnote"><span>Flowlytics · Shivam Tomar</span><button class="act" onclick="sourceInfo()">Data and method</button></footer></main>
     <dialog id="modal">
       <div class="row">
         <h2 id="title"></h2>
-        <button class="circle" onclick="modal.close()" aria-label="Close">
+        <button class="circle" onclick="document.getElementById('modal').close()" aria-label="Close">
           ×
         </button>
       </div>
@@ -896,7 +887,8 @@
           portfolio
             .map((x, i) => '<option value="' + i + '">' + esc(x) + "</option>")
             .join("");
-        $("source").textContent = pack === original ? "Demo data" : "Your CSV";
+        document.querySelector("h1").textContent = pack ? "Demand & fabric planning" : "Sales & demand planning";
+        $("source").textContent = pack === original ? "Demo" : "Your CSV";
         let start = pack ? pack.dates[0] : stamp(span - 1),
           end = pack ? pack.last : stamp(0);
         $("loaded").textContent =
@@ -919,7 +911,7 @@
               " products · " +
               start +
               " – " +
-              end) + "   ⓘ";
+              end) + "  ·  Details";
         renderPlan();
       }
       function sourceInfo() {
@@ -940,7 +932,7 @@
               ["File", "Rows", "Use"],
               names
                 .map((x, i) => [
-                  x,
+                  i === 3 ? "Planned deliveries" : x,
                   fmt(
                     [
                       v.sales.length,
@@ -955,7 +947,7 @@
                     "Monthly sales",
                     "Product variants",
                     "Fabric and cost",
-                    "Expected deliveries",
+                    "Delivery scenario",
                     "Separate history",
                     "Separate benchmark",
                   ][i],
@@ -968,7 +960,7 @@
             unique(v.sales.map((x) => x.city)).length +
             " cities and " +
             unique(v.sales.map((x) => x.channel)).length +
-            ' channels. Sales values use listed prices before returns.</p><button class=pill onclick="reference()">Reference data ↗</button> <button class="primary pill" onclick="uploads()">Change data</button>',
+            ' channels. Sales values use listed prices before returns. The forecast gives 80% weight to the same month last year and 20% to the average daily sales rate over six months, adjusted for month length. For each SKU, stock and planned arrivals reduce the pairs to make. Fabric orders include cutting loss and whole rolls.</p><button class=pill onclick="reference()">Reference data ↗</button> <button class="primary pill" onclick="uploads()">Change data</button>',
         );
       }
       function periodLabel(m) {
@@ -984,6 +976,7 @@
           returned = count("back"),
           avail = count("stock"),
           rev = count("rev");
+        $("ranges").setAttribute("aria-label","Historical sales period");
         let context = pack
           ? ["city", "channel", "fit", "waist_in"]
               .map((id) => $(id).value)
@@ -1034,7 +1027,7 @@
         $("applied").hidden = !context.length;
         $("scope").textContent =
           dateRange +
-          " · Sales filters update the totals above. The forecast has its own product selector.";
+          " · Sales filters update the totals above. Choose the forecast family separately above.";
         $("products").innerHTML =
           '<div style="overflow:auto"><table><thead><tr><th>Product</th><th>Sold</th><th>Gross sales</th>' +
           (pack ? "<th>Returned</th><th>Fill rate</th>" : "") +
@@ -1068,6 +1061,7 @@
             .join("") +
           "</tbody></table></div><p class=muted>Select a product to review its sales and planning details.</p>";
         leaders();
+        showTargets(dateRange);
         if (!pack) renderPlan();
       }
       function leaders() {
@@ -1119,7 +1113,7 @@
       }
       function renderPlan() {
         let j = +$("focusFamily").value,
-          chosen = j < 0 ? null : portfolio[j],
+          chosen = j < 0 || !portfolio[j] ? null : portfolio[j],
           rows = [],
           fallback = !pack;
         if (pack) {
@@ -1144,7 +1138,7 @@
           let start = new Date(+day + 86400000),
             rate =
               sum(
-                metrics.filter((r) => j < 0 || r.i === j).map((r) => r.sold),
+                metrics.filter((r) => chosen===null || r.i === j).map((r) => r.sold),
               ) / n;
           rows = Array.from({ length: 6 }, (_, i) => {
             let m = new Date(
@@ -1178,7 +1172,7 @@
               Math.abs(100 * (demand / prior - 1)).toFixed(1) +
               "% " +
               (demand >= prior ? "above" : "below") +
-              " last year"
+              " last year" + (pack ? "<br>80% same month last year · 20% recent six-month rate" : "")
             : "") +
           "</div>";
         $("legend").innerHTML = pack
@@ -1248,7 +1242,7 @@
         $("buy").innerHTML =
           '<div class=row><h2>Production plan</h2><button class=act onclick="byFamily()">By product ›</button></div><div>' +
           [
-            ["Expected arrivals", fmt(count("arr")) + " pairs"],
+            ["Planned arrivals", fmt(count("arr")) + " pairs"],
             ["Pairs to make", fmt(count("make"))],
             ["Fabric to buy", fmt(metres) + " m"],
             ["Estimated fabric cost", money(cost)],
@@ -1269,7 +1263,7 @@
               fmt(peak.make) +
               " pairs</span>."
             : "Available pairs and planned deliveries cover this demand.") +
-          ' Confirm supplier deliveries before ordering.</p><button class="pill primary" onclick="buying()">Plan all products &amp; test scenarios →</button>';
+          ' Verify deliveries by size before ordering.</p><button class="pill primary" onclick="buying()">Test demand and delivery changes →</button>';
       }
       function byFamily() {
         let totals = new Map(portfolio.map((k) => [k, [0, 0, 0, 0, 0]]));
@@ -1288,7 +1282,7 @@
         }
         openBox(
           "Production by product",
-          "<p>Six-month baseline for all locations. Each size and fit uses its own opening balance and assumed arrivals.</p>" +
+          "<p>Six-month baseline for all locations. Each size and fit uses its own opening balance and planned arrivals.</p>" +
             table(
               [
                 "Product",
@@ -1306,8 +1300,10 @@
         );
       }
       function openBox(t, html) {
+        $("modal").scrollTop = 0;
         $("title").innerHTML = t;
         $("body").innerHTML = html;
+        $("modal").scrollTop=0;
         if (!$("modal").open) $("modal").showModal();
       }
       let fields = [
@@ -1366,7 +1362,7 @@
             (pack
               ? "<h3>Six-month plan · All locations, fits and sizes</h3>" +
                 table(
-                  ["Month", "Demand", "Expected deliveries", "Make"],
+                  ["Month", "Demand", "Delivery scenario", "Make"],
                   pack.arrivals.map((a) => [
                     periodLabel(a.month),
                     ...[3, 4, 5].map((k) =>
@@ -1473,7 +1469,7 @@
               .join(", ") +
             " · Based on daily sales over the last " +
             n +
-            ' days. This simple projection assumes constant demand, adjusted by your selected growth rate.</p><label>Demand change &nbsp; <output id=out></output><br><input style="width:100%" type=range min=-30 max=50 value=0 oninput="project(+this.value)"></label><div id=projections></div>',
+            ' days. This projection applies your growth rate to recent daily sales.</p><label>Demand change &nbsp; <output id=out></output><br><input style="width:100%" type=range min=-30 max=50 value=0 oninput="project(+this.value)"></label><div id=projections></div>',
         );
         project(0);
       }
@@ -1517,7 +1513,7 @@
           "Upload sales data",
           '<p>This sample supports 1–50 products. Use one row per product per day, a fixed price in ₹ and daily units sold. Only the latest stock count is used. Missing days count as zero sales. Include 730 days for a full year comparison.</p><a download="synthetic_sales.csv" href="data:text/csv;charset=utf-8,' +
             encodeURIComponent(csv) +
-            '">Download sample CSV</a><p>Use YYYY-MM-DD dates and plain numbers. Your data stays in this browser tab.</p><input type=file accept=".csv" onchange="readCSV(this.files[0])"><p id=error class=negative></p><button class=pill onclick="setPack(original);modal.close()">Restore demo</button>',
+            '">Download sample CSV</a><p>Use YYYY-MM-DD dates and plain numbers. Your data stays in this browser tab.</p><input type=file accept=".csv" onchange="readCSV(this.files[0])"><p id=error class=negative></p><button class=pill onclick="setPack(original);document.querySelector(&quot;dialog&quot;).close()">Restore demo</button>',
         );
       }
       async function readCSV(file) {
@@ -1602,7 +1598,13 @@
         init();
         setupView();
       }
+      __SERVICE__;
       __MONTHLY__;
+      const sectionNav=document.querySelectorAll('nav button');
+      new IntersectionObserver(([row])=>{
+        sectionNav[0].classList.toggle('selected',!row.isIntersecting);
+        sectionNav[1].classList.toggle('selected',row.isIntersecting);
+      },{rootMargin:'0px 0px -40% 0px'}).observe($('catalog'));
     </script>
   </body>
 </html>
